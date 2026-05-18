@@ -215,13 +215,13 @@ func resultIsMatch(result map[string]any, title, artist string) bool {
 		return true
 	}
 
+	// primary_artist と artist_names のみで判定（full_title は含まない）
 	primaryArtist := mapValue(result["primary_artist"])
 	artistData := mapValue(result["artist"])
 	return anyCleanContains(cleanArtist,
 		stringValue(result["artist_names"]),
 		stringValue(primaryArtist["name"]),
 		stringValue(artistData["name"]),
-		stringValue(result["full_title"]),
 	)
 }
 
