@@ -26,7 +26,7 @@ type Genius struct {
 
 func New(accessToken string, opts ...Option) *Genius {
 	g := &Genius{
-		scraper:              &lyricsScraper{},
+		scraper:              newLyricsScraper(defaultScrapeTimeout),
 		RemoveSectionHeaders: true,
 	}
 

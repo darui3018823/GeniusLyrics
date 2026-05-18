@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/PuerkitoBio/goquery"
 	"golang.org/x/net/html"
@@ -19,8 +20,17 @@ var (
 	lyricsContainers = `div[data-lyrics-container="true"]`
 )
 
+const defaultScrapeTimeout = 10 * time.Second
+
 type lyricsScraper struct {
 	client *http.Client
+}
+
+func newLyricsScraper(timeout time.Duration) *lyricsScraper {
+	if timeout <= 0 {
+		timeout = defaultScrapeTimeout
+	}
+	return &lyricsScraper{client: &http.Client{Timeout: timeout}}
 }
 
 func (s lyricsScraper) FetchLyrics(ctx context.Context, songURL string) (string, error) {
