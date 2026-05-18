@@ -9,7 +9,7 @@ A Go port of the Python lyricsgenius library. Access the Genius API to search so
 ## Installation
 
 ```sh
-go get github.com/daruks/geniuslyrics
+go get github.com/darui3018823/geniuslyrics
 ```
 
 ## Quick Start
