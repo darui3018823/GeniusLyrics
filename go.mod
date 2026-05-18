@@ -1,4 +1,4 @@
-module github.com/daruks/geniuslyrics
+module github.com/darui3018823/geniuslyrics
 
 go 1.24.0
 
