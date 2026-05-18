@@ -24,6 +24,10 @@ type lyricsScraper struct {
 }
 
 func (s lyricsScraper) FetchLyrics(ctx context.Context, songURL string) (string, error) {
+	return s.fetchLyrics(ctx, songURL, true)
+}
+
+func (s lyricsScraper) fetchLyrics(ctx context.Context, songURL string, stripSectionHeaders bool) (string, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, songURL, nil)
 	if err != nil {
 		return "", fmt.Errorf("create lyrics request: %w", err)
@@ -60,7 +64,11 @@ func (s lyricsScraper) FetchLyrics(ctx context.Context, songURL string) (string,
 		}
 	})
 
-	return removeSectionHeaders(b.String()), nil
+	lyrics := strings.TrimSpace(b.String())
+	if stripSectionHeaders {
+		lyrics = removeSectionHeaders(lyrics)
+	}
+	return lyrics, nil
 }
 
 func appendLyricsNode(b *strings.Builder, node *html.Node) {
