@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -231,11 +232,11 @@ func buildURL(baseURL, endpoint string, params map[string]string) (string, error
 		endpoint = "/"
 	}
 
-	rel, err := url.Parse(endpoint)
-	if err != nil {
-		return "", err
-	}
-	u = u.ResolveReference(rel)
+	// ResolveReferenceは絶対パス(/foo)でbaseのパスを上書きするため直接結合する
+	// 例: base="https://genius.com/api", endpoint="/search/artist"
+	//   → ResolveReference: "https://genius.com/search/artist" (誤)
+	//   → 直接結合:         "https://genius.com/api/search/artist" (正)
+	u.Path = strings.TrimRight(u.Path, "/") + "/" + strings.TrimLeft(endpoint, "/")
 
 	q := u.Query()
 	for key, value := range params {
