@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics/api"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/api"
 )
 
 type rewriteTransport struct {

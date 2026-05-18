@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics"
-	"github.com/daruks/geniuslyrics/geniuslyrics/types"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/types"
 )
 
 func integrationClient(t *testing.T) (*geniuslyrics.Genius, context.Context) {

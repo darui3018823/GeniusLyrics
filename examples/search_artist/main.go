@@ -6,8 +6,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics"
-	"github.com/daruks/geniuslyrics/geniuslyrics/types"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/types"
 )
 
 func main() {

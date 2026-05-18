@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics/api"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/api"
 )
 
 type Option func(*Genius)

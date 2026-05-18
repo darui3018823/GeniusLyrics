@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics"
 )
 
 func main() {

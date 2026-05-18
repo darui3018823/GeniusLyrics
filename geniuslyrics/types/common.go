@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf16"
 
-	utils "github.com/daruks/geniuslyrics/geniuslyrics/internal"
+	utils "github.com/darui3018823/geniuslyrics/geniuslyrics/internal"
 )
 
 // TextFormat controls how Genius text payloads are requested or represented.

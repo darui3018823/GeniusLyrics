@@ -7,9 +7,9 @@ import (
 	"log"
 	"strings"
 
-	"github.com/daruks/geniuslyrics/geniuslyrics/api"
-	utils "github.com/daruks/geniuslyrics/geniuslyrics/internal"
-	"github.com/daruks/geniuslyrics/geniuslyrics/types"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/api"
+	utils "github.com/darui3018823/geniuslyrics/geniuslyrics/internal"
+	"github.com/darui3018823/geniuslyrics/geniuslyrics/types"
 )
 
 type Genius struct {
