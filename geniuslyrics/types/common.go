@@ -38,10 +38,12 @@ type ReleaseDate struct {
 }
 
 type ArtistRef struct {
-	ID      int    `json:"id"`
-	Name    string `json:"name"`
-	URL     string `json:"url"`
-	APIPath string `json:"api_path"`
+	ID             int    `json:"id"`
+	Name           string `json:"name"`
+	URL            string `json:"url"`
+	APIPath        string `json:"api_path"`
+	ImageURL       string `json:"image_url,omitempty"`
+	HeaderImageURL string `json:"header_image_url,omitempty"`
 }
 
 type TrackEntry struct {
