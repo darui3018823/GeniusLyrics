@@ -45,21 +45,30 @@ func (g *Genius) SearchSong(ctx context.Context, title string, artist string) (*
 		return nil, err
 	}
 
-	resp, err := g.api.Search(ctx, strings.TrimSpace(title+" "+artist), 10, 1)
-	if err != nil {
-		return nil, err
+	// タイトルのみで検索し artist フィルタはクライアント側で行う。
+	// マッチしない場合は title+artist クエリで再試行する。
+	queries := []string{strings.TrimSpace(title)}
+	if artist != "" {
+		queries = append(queries, strings.TrimSpace(title+" "+artist))
 	}
 
-	for _, result := range extractResults(resp) {
-		if !resultIsMatch(result, title, artist) {
-			continue
+	for _, q := range queries {
+		resp, err := g.api.Search(ctx, q, 20, 1)
+		if err != nil {
+			return nil, err
 		}
 
-		id := intValue(result["id"])
-		if id <= 0 {
-			return g.hydrateSong(ctx, mapToSong(result))
+		for _, result := range extractResults(resp) {
+			if !resultIsMatch(result, title, artist) {
+				continue
+			}
+
+			id := intValue(result["id"])
+			if id <= 0 {
+				return g.hydrateSong(ctx, mapToSong(result))
+			}
+			return g.SongByID(ctx, id)
 		}
-		return g.SongByID(ctx, id)
 	}
 
 	return nil, nil
