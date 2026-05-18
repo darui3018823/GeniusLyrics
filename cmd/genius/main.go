@@ -97,12 +97,21 @@ func search(ctx context.Context, client *geniuslyrics.Genius, songTitle, artistN
 	switch {
 	case songTitle != "":
 		song, err := client.SearchSong(ctx, songTitle, artistName)
+		if song == nil {
+			return nil, "song", err
+		}
 		return song, "song", err
 	case albumName != "":
 		album, err := client.SearchAlbum(ctx, albumName, artistName)
+		if album == nil {
+			return nil, "album", err
+		}
 		return album, "album", err
 	case artistName != "":
 		artist, err := client.SearchArtist(ctx, artistName, maxSongs, types.SortByPopularity)
+		if artist == nil {
+			return nil, "artist", err
+		}
 		return artist, "artist", err
 	default:
 		return nil, "result", errors.New("provide -song, -album, or -artist")
