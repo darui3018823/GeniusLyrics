@@ -1,6 +1,6 @@
 # GeniusLyrics
 
-![Go version](https://img.shields.io/badge/go-1.22-blue.svg)
+![Go version](https://img.shields.io/badge/go-1.27.3-blue.svg)
 
 This project is a Go port of the Python lyricsgenius library (https://github.com/johnwmillr/LyricsGenius) by John W. Miller.
 
@@ -11,6 +11,8 @@ A Go port of the Python lyricsgenius library. Access the Genius API to search so
 ```sh
 go get github.com/darui3018823/geniuslyrics
 ```
+
+Requires Go 1.27.3 or later.
 
 ## Quick Start
 
