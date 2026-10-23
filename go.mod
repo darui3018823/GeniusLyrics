@@ -1,6 +1,6 @@
 module github.com/darui3018823/geniuslyrics
 
-go 1.24.0
+go 1.27.3
 
 require golang.org/x/text v0.31.0
 
